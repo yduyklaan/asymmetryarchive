@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Asymmetry Archive: Chien-Shiung Wu</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section - Asymmetric Layout -->
+        <header class="hero-section">
+            <div class="title-block" style="transform: rotate(-2deg); margin-left: -5%;">
+                <h1>THE ASYMMETRY ARCHIVE</h1>
+                <p class="subtitle">Chien-Shiung Wu and the Politics of Scientific Recognition</p>
+            </div>
+            <div class="temperature-bar"></div>
+        </header>
+
+        <!-- Introduction - Disrupted Symmetry -->
+        <section class="intro-section">
+            <div class="asymmetric-text left-offset">
+                <h2>PARITY VIOLATION</h2>
+                <p>In 1957, Chien-Shiung Wu experimentally proved that nature violates parity, that the universe is fundamentally asymmetric, that mirror images are not equivalent.</p>
+            </div>
+            <div class="asymmetric-text right-offset" style="margin-top: 15%;">
+                <h2>RECOGNITION VIOLATION</h2>
+                <p>That same year, the Nobel Prize in Physics was awarded to Tsung-Dao Lee and Chen-Ning Yang for theoretically predicting this violation, while Wu's experimental proof was excluded.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Mirror Test -->
+        <section class="mirror-section">
+            <div class="mirror-container">
+                <div class="mirror-text">
+                    <h2>THE MIRROR TEST</h2>
+                    <p>Click to flip the page horizontally. Hidden text reveals itself only in mirror view.</p>
+                    <button class="mirror-btn" onclick="toggleMirror()">REFLECT</button>
+                </div>
+                <div class="mirror-content" id="mirrorContent">
+                    <div class="visible-text">
+                        <p>THEORY RECEIVED CREDIT</p>
+                        <p>EXPERIMENT WAS ERASED</p>
+                        <p>MALE SCIENTISTS HONORED</p>
+                        <p>WOMAN INVISIBLE</p>
+                    </div>
+                    <div class="hidden-text">
+                        <p>← WU MADE THE THEORY CREDIBLE →</p>
+                        <p>← HER EXPERIMENT WAS THE DISCOVERY →</p>
+                        <p>← HER WORK ENABLED THEIR RECOGNITION →</p>
+                        <p>← EPISTEMICIDE IN ACTION →</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missing Name Interactive -->
+        <section class="missing-name-section">
+            <h2 style="text-align: center; margin-bottom: 2rem;">THE MISSING NAME</h2>
+            <p class="instruction">Type Chien-Shiung Wu's name and watch it disappear.</p>
+            <div class="name-input-container">
+                <input type="text" id="nameInput" placeholder="Type CHIEN-SHIUNG WU..." onkeyup="checkName()">
+                <div id="nameDisplay" class="fading-name"></div>
+            </div>
+            <p class="erasure-text" id="erasureMessage"></p>
+        </section>
+
+        <!-- 23 Nominations Timeline -->
+        <section class="timeline-section">
+            <h2 class="timeline-title">23 NOMINATIONS, 0 AWARDS</h2>
+            <p class="timeline-subtitle">1958-1974: A Pattern of Systematic Exclusion</p>
+            <div class="timeline-container" id="timeline">
+                
+            </div>
+        </section>
+
+        <!-- Cobalt-60 Decay Animation -->
+        <section class="decay-section">
+            <h2>COBALT-60 DECAY: VISUALIZING ASYMMETRY</h2>
+            <p>Wu cooled cobalt-60 to 0.001 Kelvin and observed that beta particles preferentially emit in one direction, violating parity.</p>
+            <div class="decay-animation">
+                <div class="cobalt-nucleus">
+                    <span>Co-60</span>
+                </div>
+                <div class="particle-field" id="particleField">
+                    
+                </div>
+                <div class="decay-legend">
+                    <div class="legend-item">
+                        <span class="dot blue"></span> Preferred Direction
+                    </div>
+                    <div class="legend-item">
+                        <span class="dot gray"></span> Mirror Direction (Not Observed)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Temperature Gradient Interactive -->
+        <section class="temperature-section">
+            <h2>FROM CRYOGENIC BLUE TO RECOGNITION RED</h2>
+            <p>Move the slider to experience the temperature gradient from Wu's experiment to the politics of recognition.</p>
+            <div class="temperature-slider-container">
+                <div class="temp-label cold">0.001 K</div>
+                <input type="range" id="tempSlider" min="0" max="100" value="0" class="temp-slider" oninput="updateTemperature()">
+                <div class="temp-label hot">Recognition Heat</div>
+            </div>
+            <div class="temperature-visualization" id="tempVisualization">
+                <div class="temp-content">
+                    <p id="tempText">Absolute Zero: Precision, Clarity, Scientific Rigor</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Identity Layers -->
+        <section class="identity-section">
+            <h2>IDENTITY LAYERS</h2>
+            <p>Click each layer to explore Wu's intersectional position</p>
+            <div class="identity-cards">
+                <div class="identity-card" onclick="showIdentity('woman')" style="transform: rotate(-3deg)">
+                    <h3>WOMAN IN PHYSICS</h3>
+                    <p>One of only 6% of physics doctorates awarded to women in 1940</p>
+                </div>
+                <div class="identity-card" onclick="showIdentity('chinese')" style="transform: rotate(2deg); margin-top: -2rem;">
+                    <h3>CHINESE IMMIGRANT</h3>
+                    <p>Navigated Cold War suspicions while advancing American science</p>
+                </div>
+                <div class="identity-card" onclick="showIdentity('experimental')" style="transform: rotate(-1deg)">
+                    <h3>EXPERIMENTAL PHYSICIST</h3>
+                    <p>Created conditions that don't exist naturally in the universe</p>
+                </div>
+                <div class="identity-card" onclick="showIdentity('coldwar')" style="transform: rotate(4deg); margin-top: -3rem;">
+                    <h3>COLD WAR SCIENTIST</h3>
+                    <p>Worked on Manhattan Project while facing racial bias</p>
+                </div>
+            </div>
+            <div id="identityDetail" class="identity-detail"></div>
+        </section>
+
+        <!-- Counter-Archive -->
+        <section class="archive-section">
+            <h2>THE COUNTER-ARCHIVE</h2>
+            <p>An alternative knowledge infrastructure preserving what was meant to be forgotten</p>
+            <div class="archive-search">
+                <input type="text" id="archiveSearch" placeholder="Search the counter-archive..." onkeyup="searchArchive()">
+                <div class="archive-results" id="archiveResults">
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p style="font-style: italic; text-align: center; max-width: 800px;">
+                "The asymmetry Wu discovered in nature mirrors the asymmetry she experienced in recognition. 
+                Both violations demand we see differently."
+            </p>
+            <p class="footer-credit">The Asymmetry Archive | Digital Exhibition | HUMN-2006-501</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
